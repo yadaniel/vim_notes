@@ -1,0 +1,33 @@
+// make visual selection
+:echo getpos("'<")
+:echo getpos("'>")
+
+// set any other mark with m a
+:echo getpos("'a") 
+
+mark return a tuple with 4 values
+(bufnum, line, col, off)
+
+off = 0 => virtualedit is off ... meaning that cursor can be on real column
+:set virtualedit=off
+:set virtualedit=onemore
+:set virtualedit=off
+
+// in vim script options need &
+:echo &virtualedit
+:echo &relativenumber
+:echo &number
+
+// in normal mode
+:set virtualedit
+:set relativenumber
+:set number
+
+// jump to line
+'a
+
+// jump to line *and* column
+`a
+note: on german keyboard
+`<space>a
+
